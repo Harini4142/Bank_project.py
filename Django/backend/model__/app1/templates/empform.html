@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Form</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        form { max-width: 400px; margin: auto; display: flex; flex-direction: column; gap: 10px; }
+        input { padding: 10px; font-size: 16px; }
+        button { padding: 10px; font-size: 16px; background-color: #4a90e2; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #357ABD; }
+    </style>
+</head>
+<body>
+
+<h1>Employee Form</h1>
+
+<form id="empForm">
+    <input type="text" id="empName" placeholder="Name" required>
+    <input type="email" id="empEmail" placeholder="Email" required>
+    <input type="number" id="empSal" placeholder="Salary" required>
+    <button id="addEmpBtn">Submit</button>
+</form>
+
+<script src="{% static 'empform.js' %}"></script>
+
+</body>
+</html> 
+ 

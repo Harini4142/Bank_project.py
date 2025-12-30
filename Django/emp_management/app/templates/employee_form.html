@@ -1,0 +1,35 @@
+<!-- templates/employee_form.html -->
+{% include 'navbar.html' %}
+
+<div style="max-width:600px; margin:30px auto; background:white; padding:30px; border-radius:8px; box-shadow:0 0 15px rgba(0,0,0,0.1);">
+    <h2 style="text-align:center; color:#333;">Employee Form</h2>
+    <form method="POST" style="display:flex; flex-direction:column;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="background:#007BFF; color:white; padding:12px; border:none; border-radius:4px; margin-top:10px; cursor:pointer;">
+            Save
+        </button>
+    </form>
+    <a href="{% url 'employee_list' %}" style="display:block; text-align:center; margin-top:15px; color:#007BFF; text-decoration:none;">
+        Back to Employee List
+    </a>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.querySelector("form");
+    form.addEventListener("submit", function(e){
+        const name = document.getElementById("id_name").value.trim();
+        const email = document.getElementById("id_email").value.trim();
+        const salary = document.getElementById("id_salary").value.trim();
+        const department = document.getElementById("id_department").value;
+
+        if(!name || !email || !salary || !department){
+            e.preventDefault();
+            alert("Please fill all fields!");
+        } else {
+            if(!confirm("Do you want to save this employee?")) e.preventDefault();
+        }
+    });
+});
+</script>

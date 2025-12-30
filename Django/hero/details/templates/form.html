@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form - MyWebsite</title>
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+            overflow: hidden;
+        }
+
+        /* Floating lights */
+        .lights span {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            animation: floatUp 12s linear infinite;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh) scale(0.3); }
+            to { transform: translateY(-10vh) scale(1); }
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            background: rgba(255,255,255,0.08);
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            z-index: 100;
+        }
+
+        nav h2 {
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li {
+            list-style: none;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00ffd5;
+        }
+
+        /* Form Card */
+        .form-card {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            max-width: 900px;
+            padding: 50px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            color: white;
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        .form-card h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00ffd5, #00c3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Form */
+        form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        form button {
+            margin-top: 15px;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #00ffd5, #00c3ff);
+            color: #000;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        form button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating lights -->
+    <div class="lights">
+        <span style="left:15%; animation-delay:0s;"></span>
+        <span style="left:35%; animation-delay:2s;"></span>
+        <span style="left:55%; animation-delay:4s;"></span>
+        <span style="left:75%; animation-delay:1s;"></span>
+        <span style="left:90%; animation-delay:3s;"></span>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <h2>MyWebsite</h2>
+        <ul>
+            <li><a href="/">about</a></li>
+            <li><a href="/contact">contact</a></li>
+            <li><a href="/form/">form</a></li>
+        </ul>
+    </nav>
+
+    <!-- Form Content -->
+    <div class="form-card">
+        <h1>Hero Details Form</h1>
+
+        <form>
+            <input type="text" placeholder="Hero Name" required>
+            <input type="date" placeholder="Hero DOB" required>
+            <input type="text" placeholder="Hero Location" required>
+            <input type="text" placeholder="Hero First Movie" required>
+            <input type="number" placeholder="Hero Number of Movies" required>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!-- templates/employee_list.html -->
+{% include 'navbar.html' %}
+
+<div style="max-width:1000px; margin:30px auto; background:white; padding:30px; border-radius:8px; box-shadow:0 0 15px rgba(0,0,0,0.1); overflow-x:auto;">
+    <h2 style="text-align:center; color:#333;">Employee List</h2>
+
+    <a href="./employee_form.html" style="display:inline-block; margin-bottom:15px; background:#007BFF; color:white; padding:8px 15px; border-radius:4px; text-decoration:none;">
+        Add Employee
+    </a>
+
+    <table style="width:100%; border-collapse:collapse; min-width:600px;">
+        <tr style="background:#007BFF; color:white;">
+            <th style="padding:10px;">Name</th>
+            <th style="padding:10px;">Email</th>
+            <th style="padding:10px;">Salary</th>
+            <th style="padding:10px;">Department</th>
+            <th style="padding:10px;">Action</th>
+        </tr>
+        {% for emp in employees %}
+        <tr onmouseover="this.style.backgroundColor='#e0f0ff';" onmouseout="this.style.backgroundColor='';">
+            <td style="padding:8px;">{{ emp.name }}</td>
+            <td style="padding:8px;">{{ emp.email }}</td>
+            <td style="padding:8px;">{{ emp.salary }}</td>
+            <td style="padding:8px;">{{ emp.department }}</td>
+            <td style="padding:8px;">
+                <a href="{% url 'employee_edit' emp.id %}" style="background:#007BFF; color:white; padding:5px 10px; border-radius:4px; text-decoration:none;">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const editButtons = document.querySelectorAll("a[href*='edit']");
+    editButtons.forEach(btn => {
+        btn.addEventListener("click", function(e){
+            if(!confirm("Are you sure you want to edit this employee?")) e.preventDefault();
+        });
+    });
+});
+</script>

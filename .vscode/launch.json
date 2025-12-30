@@ -1,0 +1,18 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": []
+}
+a=[[1,2,3],
+[4,5,6],
+[7,8,9]]
+r=len(a)
+c=len(a[0])
+s=0
+for i in range(r):
+    for j in range(c):
+        if i+j==r-1:
+            print(a[i][j],end=" ")
+    print()
